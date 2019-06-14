@@ -1,7 +1,10 @@
-### List of _planned_ supported elements:
-> These are elements that are planned, but present a specific challenge that makes them somewhat difficult to implement.
+### List of _planned_ supported html elements:
+> These are elements that I plan to support, but present a specific challenge that makes them somewhat difficult to implement.
 
 `audio`, `button`, `iframe`, `source`, `svg`, `track`, `video`, `wbr`
+
+### List of _planned_ supported css attributes:
+> Coming soon
 
 ### List of elements that I don't plan on implementing:
 
@@ -13,4 +16,5 @@
 
 `applet`, `area`, `base`, `basefont`, `canvas`, `col`, `colgroup`, `datalist`, `details`, `dialog`, `dir`, `embed`, `fieldset`, `form`, `frame`, `frameset`, `head`, `input`, `label`, `legend`, `link`, `map`, `meta`, `meter`, `noframe`, `object`, `optgroup`, `option`, `output`, `param`, `picture`, `progress`, `script`, `select`, `style`, `summary`, `textarea`, `title`
  
- 
+### List of css attributes I don't plan on implementing:
+> Coming soon
