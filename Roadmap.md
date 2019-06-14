@@ -3,7 +3,7 @@
 #### What does the future hold for this library?
 
 ## Planned html element and css attribute support
-See [Planned Support](https://github.com/Sub6Resources/flutter_html/wiki/PlannedSupport)
+See [Planned Support](https://github.com/Sub6Resources/flutter_html/wiki/Planned-Support)
 
 ## Version 0.11.0
 This version will be focused mainly on fixing some of the issues with `img` that have come up due to recent changes.
