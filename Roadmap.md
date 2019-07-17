@@ -6,17 +6,15 @@
 See [Planned Support](https://github.com/Sub6Resources/flutter_html/wiki/Planned-Support)
 
 ## Version 0.11.0
-This version will be focused mainly on fixing some of the issues with `img` that have come up due to recent changes.
+This version will be focused mainly on fixing some of the issues with `img` in the `RichText` parser that have come up due to recent changes.
  - Issues [#96](https://github.com/Sub6Resources/flutter_html/issues/96), [#97](https://github.com/Sub6Resources/flutter_html/issues/97), and [#98](https://github.com/Sub6Resources/flutter_html/issues/98) in particular will be resolved.
  
 
 
 ## Version 1.0.0 (Anticipated Release: End of Summer/Early Fall)
 Version 1.0.0 is going to be a big release, but it also introduces 
-some major internal changes that require a pretty high version of 
-Flutter (`>=1.7.3` to be precise), so this release will be delayed 
-until the master channel of Flutter reaches that version or higher. 
-There will very likely be some pre-release versions of 1.0.0 published
+some major internal changes that require 
+Flutter `>=1.7.3`. There will very likely be some pre-release versions of 1.0.0 published
 to pub in the near future, but the pre-1.0.0 versions will continue to
 be developed in parallel with 1.0.0 until 1.0.0 is officially released.
 
