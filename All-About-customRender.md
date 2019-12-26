@@ -87,11 +87,34 @@ Html(
 
 ### `Map<String, String> attributes`
 
-> Coming soon!
+This can be used to directly access the attributes of an HTML element if you don't want to deal with the `dom.Element` object. All values are strings.
+
+#### Example: A Flutter logo with and without the `horizontal` attribute
+
+```dart
+Html(
+  data: "Normal: <flutter></flutter><br />Horizontal: <flutter horizontal></flutter>"
+  customRender: {
+    "flutter": (context, child, attributes, _) {
+      return FlutterLogo(
+        style: (attributes['horizontal'] != null)
+          ? FlutterLogoStyle.horizontal
+          : FlutterLogoStyle.markOnly,
+        textColor: context.style.color,
+        size: context.style.fontSize.size * 5,
+      );
+    },
+  },
+),
+```
 
 ### `dom.Element element`
 
-> Coming soon!
+This attribute can be used if you want to do everything yourself. It provides access to the `dom.Element` node that `customRender` is being run on (which in turn provides access to the entire DOM tree). Most basic use-cases probably won't need to worry about this parameter, but it can be helpful for doing more advanced custom elements.
+
+#### Example: using the `element` parameter
+
+> Coming Soon!
 
 ## Additional Examples
 
