@@ -2,11 +2,7 @@
 
 #### What does the future hold for this library?
 
-## Planned html element and css attribute support
-See [Planned Support](https://github.com/Sub6Resources/flutter_html/wiki/Planned-Support)
-
-
-## Version 1.0.0 (Anticipated Release: November 2019)
+## Version 1.0.0 (Anticipated Release: December 2019)
 Version 1.0.0 is going to be a big release, but it also introduces 
 some major internal changes that require 
 Flutter `>=1.7.3`. There will very likely be some pre-release versions of 1.0.0 published
