@@ -1,8 +1,9 @@
 # flutter_html
 
-### Notable wiki pages:
+This package adds support for HTML and CSS to your Flutter app. It supports over 80 different HTML tags and over 20 different CSS attributes for every tag. This wiki is designed to give you a more detailed description of features, supported tags and attributes and even more examples. 
 
-- ### [Roadmap](https://github.com/Sub6Resources/flutter_html/wiki/Roadmap)
-- ### [Planned HTML Element/CSS Attribute Support](https://github.com/Sub6Resources/flutter_html/wiki/Planned-Support)
+Below is a list of (and a link to) all the examples included in the Wiki. You can also see the list of pages on the right for specific topics.
 
-More content coming soon.
+### List of `flutter_html` Examples
+
+> Coming Soon!
