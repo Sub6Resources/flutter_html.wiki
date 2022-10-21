@@ -39,7 +39,7 @@
 * `<h6>`
 * `<head>`
 * `<header>`
-* `<hr>`
+* [`<hr>`](#hr)
 * `<html>`
 * `<i>`
 * [`<iframe>`](#iframe)
@@ -106,6 +106,10 @@ Html(
 ## `<audio>`
 
 > Coming Soon!
+
+## `<hr>`
+
+Renders a horizontal bar. `<hr>` is styled using the `border` property. See https://www.w3schools.com/howto/howto_css_style_hr.asp for more details. Other than only producing `solid`-style borders (no `dashed` or `dotted`), `flutter_html` fully supports the code example on that page.
 
 ## `<iframe>`
 
