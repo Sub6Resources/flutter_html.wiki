@@ -22,6 +22,7 @@
 * `<data>`
 * `<dd>`
 * `<del>`
+* `<details>`
 * `<dfn>`
 * `<div>`
 * `<dl>`
@@ -66,6 +67,7 @@
 * `<strike>`
 * `<strong>`
 * `<sub>`
+* `<summary>`
 * `<sup>`
 * [`<svg>`](#svg)
 * `<table>`
