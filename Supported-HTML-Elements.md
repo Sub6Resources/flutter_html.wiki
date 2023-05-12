@@ -17,8 +17,8 @@
 * `<center>`
 * `<cite>`
 * `<code>`
-* `<col>`
-* `<colgroup>`
+* [`<col>`](#table)
+* [`<colgroup>`](#table)
 * `<data>`
 * `<dd>`
 * `<del>`
@@ -50,6 +50,7 @@
 * `<li>`
 * `<main>`
 * `<mark>`
+* [`<math>`](#math)
 * `<nav>`
 * `<noscript>`
 * `<ol>`
@@ -70,15 +71,15 @@
 * `<summary>`
 * `<sup>`
 * [`<svg>`](#svg)
-* `<table>`
-* `<tbody>`
-* `<td>`
+* [`<table>`](#table)
+* [`<tbody>`](#table)
+* [`<td>`](#table)
 * `<template>`
-* `<tfoot>`
-* `<th>`
-* `<thead>`
+* [`<tfoot>`](#table)
+* [`<th>`](#table)
+* [`<thead>`](#table)
 * `<time>`
-* `<tr>`
+* [`<tr>`](#table)
 * `<tt>`
 * `<u>`
 * `<ul>`
@@ -107,7 +108,19 @@ Html(
 
 ## `<audio>`
 
-> Coming Soon!
+> NOTE: `<audio>` requires that you add the package [flutter_html_audio](https://pub.dev/packages/flutter_html_audio) as a dependency.
+
+Support for the `<audio>` tag is turned off by default. To enable it, add the flutter_html_audio package as a dependency and configure your `Html` widget:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    // Add this to your extensions
+    AudioHtmlExtension(),
+  ],
+)
+```
 
 ## `<hr>`
 
@@ -115,11 +128,39 @@ Renders a horizontal bar. `<hr>` is styled using the `border` property. See http
 
 ## `<iframe>`
 
-> Coming Soon!
+> NOTE: `<iframe>` requires that you add the package [flutter_html_iframe](https://pub.dev/packages/flutter_html_iframe) as a dependency.
+
+Support for the `<iframe>` tag is turned off by default. To enable it, add the flutter_html_iframe package as a dependency and configure your `Html` widget:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    // Add this to your extensions
+    IframeHtmlExtension(),
+  ],
+)
+```
 
 ## `<img>`
 
 > Coming Soon!
+
+## `<math>`
+
+> NOTE: `<math>` requires that you add the package [flutter_html_math](https://pub.dev/packages/flutter_html_math) as a dependency.
+
+Support for the `<math>` tag is turned off by default. To enable it, add the flutter_html_math package as a dependency and configure your `Html` widget:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    // Add this to your extensions
+    MathHtmlExtension(),
+  ],
+)
+```
 
 ## `<ruby>`
 
@@ -127,8 +168,48 @@ Renders a horizontal bar. `<hr>` is styled using the `border` property. See http
 
 ## `<svg>`
 
-> Coming Soon!
+> NOTE: `<svg>` requires that you add the package [flutter_html_svg](https://pub.dev/packages/flutter_html_svg) as a dependency.
+
+Support for the `<svg>` tag is turned off by default. To enable it, add the flutter_html_svg package as a dependency and configure your `Html` widget:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    // Add this to your extensions
+    SvgHtmlExtension(),
+  ],
+)
+```
+
+## `<table>`
+
+> NOTE: `<table>` and related tags require that you add the package [flutter_html_table](https://pub.dev/packages/flutter_html_table) as a dependency.
+
+Support for the `<table>` tag and related tags are turned off by default. To enable them, add the flutter_html_table package as a dependency and configure your `Html` widget:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    // Add this to your extensions
+    TableHtmlExtension(),
+  ],
+)
+```
 
 ## `<video>`
 
-> Coming Soon!
+> NOTE: `<video>` requires that you add the package [flutter_html_video](https://pub.dev/packages/flutter_html_video) as a dependency.
+
+Support for the `<video>` tag is turned off by default. To enable it, add the flutter_html_video package as a dependency and configure your `Html` widget:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    // Add this to your extensions
+    VideoHtmlExtension(),
+  ],
+)
+```
