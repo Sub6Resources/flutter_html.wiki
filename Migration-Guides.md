@@ -8,22 +8,16 @@ If you have any further questions after reading through this guide, feel free to
 
 ### customRender
 
-`customRender` has been renamed to `customRenders`, and its API is now significantly changed to match `customImageRender`.
+`customRender` has been changed to `extensions`, and its API is now significantly different.
 
-`customRender` now accepts a `Map<CustomRenderMatcher, CustomRender>`.
+`extensions` accepts a `List<Extension>`.
 
-#### Migration
-
-Convert the keys of your map to `CustomRenderMatcher` like so:
-
-`"flutter"` -> `tagMatcher("flutter")`
-
-Convert the values of your map to `CustomRender` like so:
+<details><summary>Migration</summary>
 
 1. If your current custom render returns a widget:
 
 ```dart
-(RenderContext context, Widget child) {
+"flutter": (RenderContext context, Widget child) {
               return FlutterLogo(
                 style: (context.tree.element!.attributes['horizontal'] != null)
                     ? FlutterLogoStyle.horizontal
@@ -37,153 +31,163 @@ Convert the values of your map to `CustomRender` like so:
 becomes
 
 ```dart
-CustomRender.widget(widget: (context, buildChildren) => FlutterLogo(
-  style: (context.tree.element!.attributes['horizontal'] != null)
-      ? FlutterLogoStyle.horizontal
-      : FlutterLogoStyle.markOnly,
-  textColor: context.style.color!,
-  size: context.style.fontSize!.size! * 5,
-)),
+TagExtension(
+  tagsToExtend: {"flutter"},
+  builder: (extensionContext) {
+    return FlutterLogo(
+      style: extensionContext.attributes['horizontal'] != null
+          ? FlutterLogoStyle.horizontal
+          : FlutterLogoStyle.markOnly,
+      textColor: extensionContext.styledElement!.style.color!,
+      size: extensionContext.styledElement!.style.fontSize!.value,
+    );
+  },
+),
 ```
 
 2. If your current custom render returns an `InlineSpan`:
 
 ```dart
-(RenderContext context, Widget child) {
-              return TextSpan(text: "🐦");
-            },
+"bird": (RenderContext context, Widget child) {
+          return TextSpan(text: "🐦");
+        },
 ```
 
 becomes
 
 ```dart
-CustomRender.inlineSpan(inlineSpan: (context, buildChildren) => TextSpan(text: "🐦")),
-```
-
-If you were previously using the `child` parameter, simply change that to use `buildChildren()` (this change was made so the child tree is built only when requested, not for every custom render).
-
-<details><summary>Full migration example</summary>
-
-```dart
-customRender: {
-            "table": (context, child) {
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child:
-                    (context.tree as TableLayoutElement).toWidget(context),
-              );
-            },
-            "bird": (RenderContext context, Widget child) {
-              return TextSpan(text: "🐦");
-            },
-            "flutter": (RenderContext context, Widget child) {
-              return FlutterLogo(
-                style: (context.tree.element!.attributes['horizontal'] != null)
-                    ? FlutterLogoStyle.horizontal
-                    : FlutterLogoStyle.markOnly,
-                textColor: context.style.color!,
-                size: context.style.fontSize!.size! * 5,
-              );
-            },
-          },
-```
-
-becomes
-
-```dart
-tagMatcher("bird"): CustomRender.inlineSpan(inlineSpan: (context, buildChildren) => TextSpan(text: "🐦")),
-tagMatcher("flutter"): CustomRender.widget(widget: (context, buildChildren) => FlutterLogo(
-  style: (context.tree.element!.attributes['horizontal'] != null)
-      ? FlutterLogoStyle.horizontal
-      : FlutterLogoStyle.markOnly,
-  textColor: context.style.color!,
-  size: context.style.fontSize!.size! * 5,
-)),
-tagMatcher("table"): CustomRender.widget(widget: (context, buildChildren) => SingleChildScrollView(
-  scrollDirection: Axis.horizontal,
-  child: tableRender.call().widget!.call(context, buildChildren),
-)),
+TagExtension.inline(tagsToExtend: {"bird"}, child: TextSpan(text: "🐦")),
 ```
 
 </details>
 
+If you were previously using the `child` parameter, you'll need to override the `Extension` class and create your own custom extension. 
+
+For more details, see [How To Use Extensions](https://github.com/Sub6Resources/flutter_html/wiki/How-To-Use-Extensions)
+
+--------
+
 ### customImageRenders
 
-This parameter is removed and needs to be migrated to using just `customRenders`. Their APIs are very similar:
+This parameter is removed and needs to be migrated to use an `ImageExtension`.
 
-**ImageSourceMatcher -> CustomRenderMatcher**
+<details><summary>Migration</summary>
 
-```dart
-ImageSourceMatcher assetUriMatcher() => (attributes, element) =>
-    attributes['src'] != null && attributes['src']!.startsWith("asset:");
-```
-
-becomes
+The old way:
 
 ```dart
-CustomRenderMatcher assetUriMatcher() => (context) =>
-    context.tree.element?.attributes != null
-    && context.tree.element!.attributes['src'] != null
-    && context.tree.element!.attributes['src']!.startsWith("asset:");
-```
+ImageSourceMatcher customUriMatcher() => (attributes, element) =>
+    attributes['src'] != null && attributes['src']!.startsWith("custom:");
 
-It is slightly more verbose, so creating a function with an `attributes` variable for quick access might be useful.
-
-**ImageRender -> CustomRender**
-
-```dart
-ImageRender svgNetworkImageRender() => (context, attributes, element) {
-      return SvgPicture.network(
-        attributes["src"]!,
-        width: _width(attributes),
-        height: _height(attributes),
+ImageRender customImageRender() => (context, attributes, element) {
+      return CustomImage.network(
+        attributes["src"]!.replace("custom:", ""),
+        width: double.tryParse(attributes["width"]),
+        height: double.tryParse(attributes["height"]),
       );
     };
+
+...
+
+Html(
+  customImageRenders: {
+    customUriMatcher(): customImageRender(),
+  }
+),
 ```
 
 becomes
 
 ```dart
-CustomRender svgNetworkImageRender() => CustomRender.widget(widget: (context, buildChildren) {
-  if (context.tree.element?.attributes["src"] == null) {
-    return Container(height: 0, width: 0);
-  }
-  return SvgPicture.network(
-            context.tree.element!.attributes["src"]!,
-            width: _width(context.tree.element!.attributes),
-            height: _height(context.tree.element!.attributes),
-          );
-});
+Html(
+  extensions: [
+    ImageExtension(
+      matchesAssetImages: false,
+      matchesDataImages: false,
+      networkSchemas: {"custom:"},
+      builder: (extensionContext) {
+        final element = extensionContext.styledElement as ImageElement;
+        return CustomImage.network(
+          element.src.replace("custom:", ""),
+          width: element.width,
+          height: element.height,
+        );
+      }
+    ),
+  ],
+),
 ```
+</details>
 
-### onMathError
 
-This parameter is removed, to add it back please register a `CustomRender` with it:
-
-```dart
-customRenders: {
-   mathMatcher(): mathRender(onMathError: (error, exception, exceptionWithType) {
-      print(exception);
-      return Text(exception);
-   }),
-}
-```
+--------
 
 ### navigationDelegateForIframe
 
-This parameter is removed, to add it back please register a `CustomRender` with it:
+This parameter is removed. Add the [flutter_html_iframe](https://pub.dev/packages/flutter_html_iframe) package, and then add this extension to the `Html` widget:
 
 ```dart
-customRenders: {
-   iframeMatcher(): iframeRender(navigationDelegate: (request) {
-        // return decision here
-   }),
-}
+extensions: [
+  IframeHtmlExtension(
+    navigationDelegate: (request) {
+      //Return decision here
+    },
+  ),
+],
+```
+-------
+
+### onImageError
+
+This parameter is removed. Default behavior is just to show alt text when an image encounters an error. Please create a custom `Extension` if you need to do additional image error handling.
+
+-------
+
+### onImageTap
+
+This parameter is removed. Instead, add the `OnImageTapExtension`:
+
+```dart
+Html(
+  data: ...,
+  extensions: [
+    OnImageTapExtension(
+      onImageTap: (src, imgAttributes, element) {
+        // Handle an image being tapped
+      },
+    ),
+  ],
+)
 ```
 
-## New Parameters
+-------
 
-`SelectableHtml` now supports `CustomRender`. Follow standard `customRenders` docs for this.
+### onLinkTap
+
+`RenderContext` has been removed from the `onLinkTap` callback.
+
+### onMathError
+
+This parameter is removed. Add the [flutter_html_math](https://pub.dev/packages/flutter_html_math) package, and then add this extension to the `Html` widget:
+
+```dart
+extensions: [
+  MathHtmlExtension(
+    onMathErrorBuilder: //Your error builder here
+  ),
+],
+```
+-------
+
+### tagsList
+
+This parameter has been split into two different options: `doNotRenderTheseTags` and `onlyRenderTheseTags`. All supported tags are allowed by default, including tags supported by extensions. This allows you to either restrict certain tags from rendering (say you don't want any images rendered), or allow only a certain subset of tags to render (say you only want `h1`-`h6` and `p` tags to be rendered).
+
+Both `doNotRenderTheseTags` and `onlyRenderTheseTags` take a `Set<String>`.
+
+You can only apply one of these options to your Html widget. Including both will trigger an assertion.
+
+-------
 
 ## `Style` Breaking Changes
 
@@ -224,11 +228,17 @@ The following `Style` properties now have support for the `Unit`:
 
 -----
 
+<details><summary>2.0.0</summary>
+
 # 2.0.0
 
 2.0.0 introduced support for Flutter Web and migrated the library to use null safety. There were few breaking changes. See the [CHANGELOG](https://github.com/Sub6Resources/flutter_html/blob/master/CHANGELOG.md) for more information
 
+</details>
+
 -----
+
+<details><summary>1.0.0</summary>
 
 # 1.0.0
 
@@ -681,3 +691,5 @@ Html(
   },
 ),
 ```
+
+</details>
