@@ -12,6 +12,10 @@ In progress
 
 In progress
 
+# Internal Details
+
+In progress
+
 # Further Examples
 
 In progress
