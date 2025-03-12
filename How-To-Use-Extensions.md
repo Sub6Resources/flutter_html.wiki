@@ -57,7 +57,33 @@ In the most complex cases, you may need to define your own class that extends `H
 
 # Built-in Extensions
 
-In progress
+The following Extensions ship with `flutter_html` for convenience and common use cases:
+
+* [`ImageExtension`](#imageextension) (custom image handling)
+* [`OnImageTapExtension`](#onimagetapextension) (handle image interaction)
+* [`MatcherExtension`](#matcherextension) (custom behavior for html nodes that match a given `matcher` function)
+* [`TagExtension`](#tagextension) (custom behavior for html elements that have the given tag names)
+* [`TagWrapExtension`](#tagwrapextension) (wrap any html element in a custom Widget)
+
+### `ImageExtension`
+
+Examples coming soon
+
+### `OnImageTapExtension`
+
+Examples coming soon
+
+### `MatcherExtension`
+
+Examples coming soon
+
+### `TagExtension`
+
+Examples coming soon
+
+### `TagWrapExtension`
+
+Examples coming soon
 
 # First-Party Extensions
 
