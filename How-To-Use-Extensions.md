@@ -2,7 +2,58 @@
 
 # Quick Start
 
-In progress
+### Using Existing Extensions
+
+In many cases, the extension you wish to use has already been created. In this case, it's easy to get it attached to your `Html` widget. 
+
+For example, here's how one would use the first-party [`TableHtmlExtension`](https://pub.dev/packages/flutter_html_table) to render the `<table>` element:
+
+```dart
+import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_html_table/flutter_html_table.dart';
+
+Widget build(BuildContext context) {
+  return Html(
+    data: """<table><tr><td>Hello</td><td>World</td></tr></table>""",
+    extensions: [
+      TableHtmlExtension(),
+    ],
+  );
+}
+```
+For more about first-party extensions, see [below](#first-party-extensions).
+
+***
+
+Another common use case is wrapping a specific type of tag in a `Widget`. Here's an example using the built-in `TagWrapExtension`:
+
+```dart
+import 'package:flutter_html/flutter_html.dart';
+
+Widget build(BuildContext context) {
+  return Html(
+    data: """<p style="padding: 16px; background-color: blue; color: white; text-align: center;">Push Me</p>""",
+    extensions: [
+      TagWrapExtension(
+        tagsToWrap: {'p'},
+        builder: (child) {
+          return GestureDetector(
+            onTap: () => print("Hello, World!"),
+            child: child,
+          );
+        },
+      ),
+    ],
+  );
+}
+```
+For more examples of built-in extensions, see [below](#built-in-extensions).
+
+***
+
+### Creating Your Own Extension
+
+In the most complex cases, you may need to define your own class that extends `HtmlExtension`. That's beyond the scope of this Quick Start tutorial, but see [Internal Details](#internal-details) below for help getting started, and don't hesitate to submit a question on our [discussion board](https://github.com/Sub6Resources/flutter_html/discussions).
 
 # Built-in Extensions
 
