@@ -69,25 +69,92 @@ The following Extensions ship with `flutter_html` for convenience and common use
 
 Examples coming soon
 
+***
+
 ### `OnImageTapExtension`
 
 Examples coming soon
+
+***
 
 ### `MatcherExtension`
 
 Examples coming soon
 
+***
+
 ### `TagExtension`
 
 Examples coming soon
+
+***
 
 ### `TagWrapExtension`
 
 Examples coming soon
 
+***
+
 # First-Party Extensions
 
-In progress
+These extensions are available as separate packages, since they have dependencies which the average user likely won't need. Note that if you need access to all of these extensions, installing and importing the [flutter_html_all](https://pub.dev/packages/flutter_html_all) package will automatically give you access to all of these without having to depend on each one individually.
+
+The following first-party extensions are available:
+
+* [`AudioHtmlExtension`](#audiohtmlextension) (adds support for `<audio>` tag)
+* [`IframeHtmlExtension`](#iframehtmlextension) (adds support for `<iframe>` tag)
+* [`MathHtmlExtension`](#mathhtmlextension) (adds support for MathML and Tex)
+* [`SvgHtmlExtension`](#svghtmlextension) (adds support for `<svg>` tag and `.svg` images in the `<img>` tag)
+* [`TableHtmlExtension`](#tablehtmlextension) (adds support for the `<table>` tag and friends)
+* [`VideoHtmlExtension`](#videohtmlextension) (adds support for the `<video>` tag)
+
+### `AudioHtmlExtension`
+
+Available in [flutter_html_audio](https://pub.dev/packages/flutter_html_audio)
+
+Details coming soon
+
+***
+
+### `IframeHtmlExtension`
+
+Available in [flutter_html_iframe](https://pub.dev/packages/flutter_html_iframe)
+
+Details coming soon
+
+***
+
+### `MathHtmlExtension`
+
+Available in [flutter_html_math](https://pub.dev/packages/flutter_html_math)
+
+Details coming soon
+
+***
+
+### `SvgHtmlExtension`
+
+Available in [flutter_html_svg](https://pub.dev/packages/flutter_html_audio)
+
+Details coming soon
+
+***
+
+### `TableHtmlExtension`
+
+Available in [flutter_html_table](https://pub.dev/packages/flutter_html_table)
+
+Details coming soon
+
+***
+
+### `VideoHtmlExtension`
+
+Available in [flutter_html_video](https://pub.dev/packages/flutter_html_video)
+
+Details coming soon
+
+***
 
 # Internal Details
 
