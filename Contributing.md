@@ -10,7 +10,7 @@ Please adhere to the following guidelines when contributing:
 
 ### New Extension Guidelines
 
-`flutter_html` strives to be as lightweight as possible, while maintaining a select few official extensions, including first-party extension packages (e.g. `flutter_html_svg`, `flutter_html_iframe`, etc.) and built-in convenience extensions (e.g. `TagMatcherExtension`, `OnImageTapExtension`). We may occasionally adopt additional official extensions. Here are the requirements any official extension will need to meet in order to be considered for adoption:
+`flutter_html` strives to be as lightweight as possible, while maintaining a select few official extensions, including first-party extension packages (e.g. `flutter_html_svg`, `flutter_html_iframe`, etc.) and built-in convenience extensions (e.g. `TagMatcherExtension`, `OnImageTapExtension`, etc.). We may occasionally adopt additional official extensions. Here are the requirements any official extension will need to meet in order to be considered for adoption:
 
 
 1. Does the extension add functionality supported by major browsers today, but not supported by `flutter_html`?
