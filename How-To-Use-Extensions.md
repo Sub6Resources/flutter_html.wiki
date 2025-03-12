@@ -65,6 +65,8 @@ The following Extensions ship with `flutter_html` for convenience and common use
 * [`TagExtension`](#tagextension) (custom behavior for html elements that have the given tag names)
 * [`TagWrapExtension`](#tagwrapextension) (wrap any html element in a custom Widget)
 
+Feel free to propose or submit additional extensions for consideration. Consult the [guidelines](https://github.com/Sub6Resources/flutter_html/wiki/Contributing#new-extension-guidelines) for details.
+
 ### `ImageExtension`
 
 Examples coming soon
@@ -107,6 +109,8 @@ The following first-party extensions are available:
 * [`SvgHtmlExtension`](#svghtmlextension) (adds support for `<svg>` tag and `.svg` images in the `<img>` tag)
 * [`TableHtmlExtension`](#tablehtmlextension) (adds support for the `<table>` tag and friends)
 * [`VideoHtmlExtension`](#videohtmlextension) (adds support for the `<video>` tag)
+
+Feel free to propose or submit additional extension packages for consideration. Consult the [guidelines](https://github.com/Sub6Resources/flutter_html/wiki/Contributing#new-extension-guidelines) for details.
 
 ### `AudioHtmlExtension`
 
