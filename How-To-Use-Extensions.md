@@ -162,4 +162,8 @@ In progress
 
 # Further Examples
 
-In progress
+These are meant to provide more examples of the Extension API in action. We'll add to these from time to time to demonstrate different behaviors or respond to discussion posts or issue reports asking for functionality that can be obtained straightforwardly using the Extension API.
+
+***
+
+Coming soon
